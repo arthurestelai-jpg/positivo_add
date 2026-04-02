@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #1a1a2e;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .calc {
+            background: #0f0f1a;
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        #display {
+            background: #1e1e2e;
+            color: #fff;
+            font-size: 2.5rem;
+            padding: 20px;
+            text-align: right;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            min-height: 80px;
+            word-wrap: break-word;
+        }
+
+        .buttons {
+            display: grid;
+            grid-template-columns: repeat(4, 70px);
+            gap: 10px;
+        }
+
+        button {
+            padding: 20px;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: 0.2s;
+            font-weight: bold;
+        }
+
+        button:hover {
+            transform: scale(0.95);
+        }
+
+        .num {
+            background: #2a2a3e;
+            color: #fff;
+        }
+
+        .op {
+            background: #ff6b35;
+            color: #fff;
+        }
+
+        .igual {
+            background: #4ecdc4;
+            color: #fff;
+            grid-column: span 2;
+        }
+
+        .limpar {
+            background: #ff4757;
+            color: #fff;
+        }
+    </style>
+</head>
+<body>
+    <div class="calc">
+        <div id="display">0</div>
+        <div class="buttons">
+            <button class="limpar" onclick="limpar()">C</button>
+            <button class="op" onclick="apagar()">⌫</button>
+            <button class="op" onclick="inserir('/')">÷</button>
+            <button class="op" onclick="inserir('*')">×</button>
+            
+            <button class="num" onclick="inserir('7')">7</button>
+            <button class="num" onclick="inserir('8')">8</button>
+            <button class="num" onclick="inserir('9')">9</button>
+            <button class="op" onclick="inserir('-')">-</button>
+            
+            <button class="num" onclick="inserir('4')">4</button>
+            <button class="num" onclick="inserir('5')">5</button>
+            <button class="num" onclick="inserir('6')">6</button>
+            <button class="op" onclick="inserir('+')">+</button>
+            
+            <button class="num" onclick="inserir('1')">1</button>
+            <button class="num" onclick="inserir('2')">2</button>
+            <button class="num" onclick="inserir('3')">3</button>
+            <button class="igual" onclick="calcular()">=</button>
+            
+            <button class="num" onclick="inserir('0')">0</button>
+            <button class="num" onclick="inserir('.')">.</button>
+        </div>
+    </div>
+
+    <script>
+        let display = document.getElementById('display');
+        let expressao = '';
+
+        function atualizarDisplay() {
+            display.textContent = expressao || '0';
+        }
+
+        function inserir(valor) {
+            expressao += valor;
+            atualizarDisplay();
+        }
+
+        function calcular() {
+            try {
+                let resultado = eval(expressao.replace('×', '*').replace('÷', '/'));
+                expressao = resultado.toString();
+                atualizarDisplay();
+            } catch(e) {
+                display.textContent = 'Erro!';
+                expressao = '';
+                setTimeout(() => atualizarDisplay(), 1000);
+            }
+        }
+
+        function limpar() {
+            expressao = '';
+            atualizarDisplay();
+        }
+
+        function apagar() {
+            expressao = expressao.slice(0, -1);
+            atualizarDisplay();
+        }
+    </script>
+</body>
+</html>
